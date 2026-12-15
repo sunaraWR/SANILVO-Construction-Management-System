@@ -1,0 +1,27 @@
+﻿.reviews { min-width:0; container-type:inline-size; }
+.reviews select { display:block; max-width:100%; margin-top:.5rem; padding:.6rem; border-radius:4px }
+.review-summary { display:grid; grid-template-columns:1fr 1.6fr; align-items:center; gap:1rem; margin:1.25rem 0; font-size:.92rem }
+.review-summary strong { font:600 2.6rem Georgia,serif; letter-spacing:-.04em }
+.review-bar { display:grid; grid-template-columns:2rem 1fr 2rem; align-items:center; gap:.5rem; font-size:.85rem; font-variant-numeric:tabular-nums }
+.review-bar span:nth-child(2) { background:#83869955; height:7px; border-radius:4px; overflow:hidden }
+.review-bar i { display:block; background:#976910; height:100% }
+.reviews-wide .review-bar i { background:var(--gold) }
+.review-rail { position:relative; display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:.75rem }
+.review-item { scroll-snap-align:start; flex:0 0 100%; min-width:0; background:#faf9f5; color:var(--ink); border:1px solid #c9d6cf; border-radius:6px; overflow:hidden; overflow-wrap:anywhere }
+.review-item img { width:100%; aspect-ratio:2/1; object-fit:cover }
+.review-copy { padding:clamp(.9rem,3cqw,1.5rem); font-size:.9rem }
+.review-stars { color:#875c06; letter-spacing:.06em; font-size:1.2rem }
+.review-copy time { font-size:.8rem }
+.review-copy blockquote { margin:1rem 0; font:1.15rem/1.55 Georgia,serif; white-space:pre-wrap }
+.review-verified { display:inline-block; padding:.2rem .6rem; margin:.8rem 0; background:var(--mint); color:#18392a; font-weight:600 }
+.review-copy summary { cursor:pointer; font-weight:600 }
+.review-controls { display:flex; align-items:center; justify-content:flex-end; gap:1rem }
+.review-controls button { border:1px solid currentColor; width:44px; height:44px; font-size:1.4rem; border-radius:50% }
+.review-controls button:disabled { opacity:.35 }
+@container (min-width: 760px) {
+  .reviews-wide .review-item { flex-basis:calc((100% - 32px)/3) }
+  .reviews-wide .review-controls.few { display:none }
+  .reviews-wide .review-summary { grid-template-columns:13rem 1fr; gap:2rem }
+}
+@container (max-width: 310px) { .review-summary { grid-template-columns:1fr } }
+
